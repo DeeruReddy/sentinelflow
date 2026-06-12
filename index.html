@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SentinelFlow</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="SentinelFlow dashboard">
+          <span class="brand-mark">SF</span>
+          <span>
+            <strong>SentinelFlow</strong>
+            <small>ETL observability</small>
+          </span>
+        </a>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <a href="#dashboard" data-route="dashboard">Dashboard</a>
+          <a href="#pipelines" data-route="pipelines">Pipelines</a>
+          <a href="#metrics" data-route="metrics">Metrics</a>
+          <a href="#alerts" data-route="alerts">Alerts</a>
+          <a href="#actions" data-route="actions">Actions</a>
+        </nav>
+
+        <div class="operator-card">
+          <span class="avatar">SR</span>
+          <span>
+            <strong>Data Ops</strong>
+            <small>Online monitoring</small>
+          </span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section id="view"></section>
+      </main>
+    </div>
+
+    <dialog id="actionDialog">
+      <form method="dialog" class="dialog-card">
+        <header>
+          <h2>Create Remediation Action</h2>
+          <button class="icon-button" value="cancel" aria-label="Close dialog">x</button>
+        </header>
+        <label>
+          Pipeline
+          <select id="dialogPipeline"></select>
+        </label>
+        <label>
+          Action Type
+          <select id="dialogAction">
+            <option value="retry">Retry failed run</option>
+            <option value="skip_batch">Skip bad batch</option>
+            <option value="reroute">Reroute processing</option>
+            <option value="throttle">Throttle throughput</option>
+            <option value="fallback">Use fallback source</option>
+          </select>
+        </label>
+        <button class="primary-button" id="createActionButton" value="default">Create action</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
