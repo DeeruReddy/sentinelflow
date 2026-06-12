@@ -1,0 +1,148 @@
+{
+  "pipelines": [
+    {
+      "id": "orders",
+      "name": "Orders Warehouse Sync",
+      "description": "Loads ecommerce order events into the analytics warehouse.",
+      "status": "active",
+      "createdAt": "2026-05-01T09:30:00+05:30",
+      "lastRun": "2026-06-12T19:21:00+05:30",
+      "successRate": 97,
+      "latency": 1840,
+      "throughput": 1260,
+      "errorRate": 0.34,
+      "records": 184500
+    },
+    {
+      "id": "payments",
+      "name": "Payment Reconciliation",
+      "description": "Matches payment gateway settlements against internal invoices.",
+      "status": "paused",
+      "createdAt": "2026-04-18T14:45:00+05:30",
+      "lastRun": "2026-06-12T18:42:00+05:30",
+      "successRate": 91,
+      "latency": 3120,
+      "throughput": 740,
+      "errorRate": 1.12,
+      "records": 69200
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory Feed",
+      "description": "Collects supplier stock files, cleans them, and updates availability.",
+      "status": "failed",
+      "createdAt": "2026-03-28T11:15:00+05:30",
+      "lastRun": "2026-06-12T17:58:00+05:30",
+      "successRate": 78,
+      "latency": 5480,
+      "throughput": 410,
+      "errorRate": 4.6,
+      "records": 28900
+    },
+    {
+      "id": "customers",
+      "name": "Customer 360 Enrichment",
+      "description": "Combines CRM, support, and product activity for customer profiles.",
+      "status": "active",
+      "createdAt": "2026-02-12T10:00:00+05:30",
+      "lastRun": "2026-06-12T19:18:00+05:30",
+      "successRate": 99,
+      "latency": 1320,
+      "throughput": 1560,
+      "errorRate": 0.18,
+      "records": 231800
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "a1",
+      "pipelineId": "inventory",
+      "method": "isolation_forest",
+      "score": 0.931,
+      "severity": "critical",
+      "detectedAt": "2026-06-12T18:02:00+05:30",
+      "message": "Supplier file has a sudden spike in schema violations."
+    },
+    {
+      "id": "a2",
+      "pipelineId": "payments",
+      "method": "z_score",
+      "score": 0.782,
+      "severity": "high",
+      "detectedAt": "2026-06-12T18:49:00+05:30",
+      "message": "Settlement matching latency is above the normal band."
+    },
+    {
+      "id": "a3",
+      "pipelineId": "orders",
+      "method": "z_score",
+      "score": 0.544,
+      "severity": "medium",
+      "detectedAt": "2026-06-12T19:11:00+05:30",
+      "message": "Order volume dipped below expected Friday evening traffic."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "al1",
+      "pipelineId": "inventory",
+      "severity": "critical",
+      "status": "open",
+      "title": "Inventory Feed failed",
+      "description": "Load stage rejected 1,330 records after schema validation.",
+      "createdAt": "2026-06-12T18:05:00+05:30"
+    },
+    {
+      "id": "al2",
+      "pipelineId": "payments",
+      "severity": "warning",
+      "status": "acknowledged",
+      "title": "Payment latency warning",
+      "description": "End-to-end latency exceeded the 3 second target.",
+      "createdAt": "2026-06-12T18:51:00+05:30"
+    },
+    {
+      "id": "al3",
+      "pipelineId": "orders",
+      "severity": "info",
+      "status": "resolved",
+      "title": "Orders volume normalized",
+      "description": "Traffic returned to the expected range after a short dip.",
+      "createdAt": "2026-06-12T19:16:00+05:30"
+    }
+  ],
+  "actions": [
+    {
+      "id": "r1",
+      "pipelineId": "inventory",
+      "type": "retry",
+      "status": "pending",
+      "createdAt": "2026-06-12T18:07:00+05:30",
+      "description": "Retry failed load after supplier schema patch."
+    },
+    {
+      "id": "r2",
+      "pipelineId": "payments",
+      "type": "throttle",
+      "status": "completed",
+      "createdAt": "2026-06-12T18:53:00+05:30",
+      "description": "Temporarily reduced gateway reconciliation batch size."
+    },
+    {
+      "id": "r3",
+      "pipelineId": "orders",
+      "type": "fallback",
+      "status": "scheduled",
+      "createdAt": "2026-06-12T19:20:00+05:30",
+      "description": "Use previous stable feed if volume drops again."
+    }
+  ],
+  "metrics": [
+    { "time": "14:00", "latency": 1210, "throughput": 980, "errorRate": 0.24, "records": 44200 },
+    { "time": "15:00", "latency": 1380, "throughput": 1040, "errorRate": 0.28, "records": 48600 },
+    { "time": "16:00", "latency": 1680, "throughput": 1180, "errorRate": 0.31, "records": 52900 },
+    { "time": "17:00", "latency": 2160, "throughput": 970, "errorRate": 0.92, "records": 50400 },
+    { "time": "18:00", "latency": 3520, "throughput": 690, "errorRate": 2.8, "records": 38100 },
+    { "time": "19:00", "latency": 1840, "throughput": 1260, "errorRate": 0.42, "records": 61200 }
+  ]
+}
